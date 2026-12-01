@@ -579,6 +579,18 @@
    "when": "2026-11-24T01:15:32",
    "sha256": "b671aab97f44bd5ca281d7aec6af16368172dd159d0bf37d39023395d70fbad7",
    "why": "Design review 5: list reasons plain (the 'AI check:' reading stays on the shopper's screen); 'California rule'. Display only."
+  },
+  {
+   "file": "wording.json",
+   "when": "2026-12-01T14:26:29",
+   "sha256": "730a0b5c2a7445e54376856d22ea62789bfb8cf58f3207e606d392a6336b6f94",
+   "why": "Readability pass: a held draft is 'Draft held'; a money question found by the AI check says so in the list. Display only."
+  },
+  {
+   "file": "wording.json",
+   "when": "2026-12-01T14:38:49",
+   "sha256": "5853ccd3357df012d0ab9db3925a790afd28854dd67a2fb30ce9cbb14df49b46",
+   "why": "Readability pass, after the reader's confirmation: a held draft's reason on the shopper's screen says 'Draft held' as the list does. Display only."
   }
  ],
  "before_scored_run": {

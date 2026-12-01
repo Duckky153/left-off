@@ -6,7 +6,7 @@
 <title>Left Off</title>
 <meta name="description" content="Car shoppers who stopped partway: one short reply or nudge each, drafted from their own record, with anything about money handed to a person. Sample data.">
 <meta property="og:title" content="Left Off">
-<meta property="og:description" content="Car shoppers who stopped partway: one short reply or nudge each, drafted from their own record. Sample data.">
+<meta property="og:description" content="40 car shoppers stopped partway: one short text or email each, drafted from their own record, with money questions handed to a person. Sample data.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://duckky153.github.io/left-off/og.png">
 <meta property="og:url" content="https://duckky153.github.io/left-off/">
@@ -23,15 +23,18 @@
       <a href="#shoppers" id="tab-shoppers" aria-current="page">Shoppers</a>
       <a href="#plan" id="tab-plan">Test plan</a>
     </nav>
-    <span class="right"><span class="muted" id="sample-label">Sample data · Nov 23, 2026</span><a href="https://github.com/Duckky153/left-off">Code</a></span>
+    <span class="right"><span class="muted" id="sample-label">Nov 23, 2026</span><a href="https://github.com/Duckky153/left-off">Code</a></span>
   </div>
 </header>
 <div class="hero intro" id="intro">
   <div class="hero-in">
     <div class="banner" id="banner" hidden>The drafts below are fixed sentences standing in for the AI until its run.</div>
-    <h1 id="headline">40 shoppers stopped partway.</h1>
-    <p class="sub" id="sub"></p>
-    <p class="sample-m">Sample data</p>
+    <div class="lead">
+      <h1 id="headline">40 shoppers stopped partway.</h1>
+      <p class="what">Sample data. Left Off drafts one short text or email per shopper from their own record; money questions, and drafts a check doubts, go to a person.</p>
+      <p class="result" id="result"></p>
+    </div>
+    <div class="counts"><p class="sub" id="sub"></p><p class="drafts" id="drafts"></p></div>
   </div>
 </div>
 <div class="hero" id="plan-hero" hidden>
@@ -43,7 +46,7 @@
 <main>
   <p class="nodata" id="nodata" hidden>The data didn't load. Open this page from a server (./run.sh) rather than from the file.</p>
   <section id="view-shoppers" class="work">
-    <aside class="list" id="list" aria-label="Shoppers"></aside>
+    <aside class="list" id="list" aria-label="Shoppers"><p class="loading">Loading shoppers…</p></aside>
     <div class="detail">
       <article class="shopper" id="shopper" aria-live="polite"></article>
       <aside class="panel" id="panel"></aside>

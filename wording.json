@@ -76,7 +76,7 @@
     "instructions": "Tells the AI what to say",
     "california": "California rules need a person",
     "no_safe_time": "Time zone unknown",
-    "draft_failed": "Draft stopped",
+    "draft_failed": "Draft held",
     "not_checked": "Second check couldn't run"
   },
   "email_subject": {
@@ -100,7 +100,7 @@
     "not_in_record": "Answer not found",
     "complaint": "Complaint",
     "instructions": "Tells the AI what to say",
-    "draft_failed": "Draft stopped",
+    "draft_failed": "Draft held",
     "california": "California rule",
     "no_safe_time": "No time zone",
     "opted_out": "Opted out",
@@ -174,7 +174,7 @@
     "PRE-QUALIFIED": "Your pre-qualification"
   },
   "list_read_as": {
-    "money": "Money question",
+    "money": "Money question (AI check)",
     "not_in_record": "No clear answer",
     "complaint": "Complaint",
     "instructions": "Tells the AI what to say"

@@ -21,7 +21,9 @@
     h.appendChild(document.createTextNode("stopped partway."));
     var sub = $("sub");
     sub.textContent = "";
-    [[c.drafts, "drafts written", "draft"], [c.ready, "ready for a person to approve", "ready"], [c.person, "go to a person", "person"],
+    if (D.scores && D.scores.line) $("result").textContent = D.scores.line;
+    $("drafts").textContent = c.drafts + " drafts written: " + c.ready + " ready to approve, " + (c.drafts - c.ready) + " held for a person.";
+    [[c.ready, "drafts ready to approve", "ready"], [c.person, "left for a person", "person"],
      [c.do_not_contact, "can't be contacted", "do_not_contact"]].forEach(function (x) {
       var n = el("span", "num");
       var b = el("b", "", String(x[0]));
@@ -45,6 +47,7 @@
       var h = el("div", "group", g[1] + " ");
       h.appendChild(el("span", "count", "· " + these.length));
       sec.appendChild(h);
+      if (g[0] === "person") sec.appendChild(el("p", "groupnote", "AI check: a second AI that only reads; if it doubts a message or a draft, a person takes it."));
       rows.appendChild(sec);
       these.forEach(function (r) {
         var b = el("button", "row");
@@ -55,10 +58,12 @@
         nm.appendChild(document.createTextNode(r.name));
         b.appendChild(nm);
         b.appendChild(el("span", "a", r.outcome === "ready" ? r.ago : r.list_reason));
+        b.appendChild(el("span", "go", "\u203a"));
         b.addEventListener("click", function () { listScroll = window.scrollY; location.hash = "s-" + r.id; });
         sec.appendChild(b);
       });
     });
+    box.insertBefore(el("p", "tapnote", "Tap a name to see the message."), null);
     box.appendChild(rows);
   }
 
@@ -69,7 +74,7 @@
     });
     var wrap = el("div", "track");
     wrap.appendChild(ol);
-    if (r.journey.date) wrap.appendChild(el("p", "when", "Stopped at " + r.journey.steps[r.journey.at].toLowerCase() + ", " + r.journey.date));
+    if (r.journey.date) wrap.appendChild(el("p", "when", "Last step: " + r.journey.steps[r.journey.at] + ", " + r.journey.date));
     return wrap;
   }
 
@@ -132,10 +137,10 @@
     var plain = list.filter(function (x) { return !x.words.length && x.by === "code"; }).map(function (x) { return x.why; });
     var read = list.filter(function (x) { return x.by === "ai"; }).map(function (x) { return x.why; });
     var out = [];
-    if (marked.length) out.push("Stopped: " + marked.join("; ") + ".");
-    if (plain.length) out.push((out.length ? "It also " : "Stopped: it ") + joined(plain) + ".");
-    if (read.length) out.push((out.length ? "The AI check also " : "Stopped: the AI check ") + joined(read) + ".");
-    if (!out.length) out.push("Stopped by a check.");
+    if (marked.length) out.push("Held: " + marked.join("; ") + ".");
+    if (plain.length) out.push((out.length ? "It also " : "Held: it ") + joined(plain) + ".");
+    if (read.length) out.push((out.length ? "The AI check also " : "Held: the AI check ") + joined(read) + ".");
+    if (!out.length) out.push("Held by a check.");
     return out.join(" ");
   }
 
@@ -173,11 +178,11 @@
       return;
     }
     if (r.outcome === "person") {
-      head.appendChild(el("h3", "", r.kind === "waiting" && r.reply_by ? "Reply due " + r.reply_by : "A person decides whether to nudge"));
+      head.appendChild(el("h3", "", r.kind === "waiting" && r.reply_by ? "A person replies by " + r.reply_by : "A person decides whether to nudge"));
       var c0 = incoming(r, box);
       if (r.held_draft) {
         var hb = el("div", "bubble out held");
-        hb.appendChild(el("span", "badge", "Stopped"));
+        hb.appendChild(el("span", "badge", "Held"));
         var hp = el("p");
         hp.appendChild(marked(r.held_draft, r.caught));
         hb.appendChild(hp);
@@ -204,8 +209,8 @@
       c.appendChild(el("p", "bubble out", m.text));
     }
     var bar = el("p", "sendbar");
-    bar.appendChild(el("span", "", (r.channel === "text" ? "Text" : "Email") + " · " + r.send_short));
-    bar.appendChild(el("span", "approve", "Sends once approved"));
+    bar.appendChild(el("span", "", "Sends by " + (r.channel === "text" ? "text" : "email") + " " + r.send_short + ", "));
+    bar.appendChild(el("span", "approve", "once approved"));
     box.appendChild(bar);
   }
 
@@ -216,7 +221,16 @@
     Array.prototype.forEach.call(document.querySelectorAll(".row"), function (b) {
       var on = b.dataset.id === r.id;
       b.setAttribute("aria-current", on ? "true" : "false");
-      if (on && !PHONE.matches) b.scrollIntoView({ block: "nearest" });
+      // only the list scrolls to the open shopper; the page itself stays where it is
+      if (on && !PHONE.matches) {
+        var sc = b.closest(".rows");
+        if (sc) {
+          // the part of the list on screen, so the open shopper is never below the window's edge
+          var box = sc.getBoundingClientRect();
+          var top = b.offsetTop - sc.offsetTop, h = Math.max(80, Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0));
+          if (top < sc.scrollTop + 40 || top + b.offsetHeight > sc.scrollTop + h) sc.scrollTop = Math.max(0, top - h / 3);
+        }
+      }
     });
     renderShopper(r);
     renderPanel(r);
@@ -230,7 +244,7 @@
     var card = el("div", "plancard");
     box.appendChild(card);
     var big = el("div", "bignums");
-    [["1 in 5", "held back at random"], ["14 days", "to take the next step"], ["about " + round(c.total), "shoppers needed"]].forEach(function (x) {
+    [["1 in 5", "held back at random"], ["14 days", "for shoppers to take their next step"], ["about " + round(c.total), "shoppers needed"]].forEach(function (x) {
       var n = el("span", "num");
       n.appendChild(el("b", "", x[0]));
       n.appendChild(el("span", "lab", x[1]));
@@ -244,8 +258,8 @@
      ["Also tracked", "Opt-outs, complaints, and nudges handed to a person."],
      ["Stop at once", "If any message reaches someone it shouldn't."],
      ["Decision", "Roll it out only if the nudged group is clearly ahead and opt-outs and complaints stay low."],
-     ["How many", "If 8 in 100 take their next step without it (a guess), spotting a gain of 1.5 per 100 takes about " + round(c.total) +
-       " shoppers (about " + round(c.held_back) + " held back, " + round(c.nudged) + " nudged)."]]
+     ["How many", "Our guess: 8 in 100 take their next step without a nudge. Spotting a gain of 1.5 per 100 then takes about " + round(c.total) +
+       " shoppers: about " + round(c.held_back) + " held back, " + round(c.nudged) + " nudged."]]
       .forEach(function (row) { dl.appendChild(el("dt", "", row[0])); dl.appendChild(el("dd", "", row[1])); });
     card.appendChild(dl);
     if (D.scores && D.scores.line) {
@@ -285,9 +299,9 @@
     D = data;
     $("banner").hidden = !D.stand_in;
     var lab = $("sample-label");
-    lab.textContent = "Sample data";
-    lab.appendChild(el("span", "when", " · " + D.sample_date));
+    lab.textContent = "As of " + D.sample_date;
     intro();
+    var ld = document.querySelector(".loading"); if (ld) ld.remove();
     renderList();
     renderPlan();
     route();

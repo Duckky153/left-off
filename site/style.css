@@ -221,3 +221,50 @@ main { max-width: 84rem; margin: 0 auto; padding: 0 2rem 1.5rem; }
   .plan dl { grid-template-columns: 1fr; }
   .plan dt { border-bottom: 0; padding-bottom: 0; }
 }
+
+/* readability pass, 2026-12-01 */
+.hero-in { align-items: flex-end; }
+.hero .lead { max-width: 40rem; }
+.hero .what { margin: 0.875rem 0 0; color: #D6E4F5; font-size: 1.0625rem; line-height: 1.45; }
+.hero .result { margin: 0.5rem 0 0; color: var(--surface); font-size: 1rem; font-weight: 600; line-height: 1.45; }
+.hero .counts { flex: none; }
+.hero .drafts { margin: 0.875rem 0 0; color: #D6E4F5; font-size: 0.9375rem; }
+.hero .dot.ready { background: #3FBF6F; }
+.groupnote { margin: 0; padding: 0 1.125rem 0.625rem; color: #475569; font-size: 0.875rem; line-height: 1.4; }
+.tapnote { display: none; }
+.row .go { display: none; color: var(--muted); }
+.row[aria-current="true"] .a, .convo .when { color: #475569; }
+.dot.do_not_contact { background: #7B8BA0; }
+.status { flex-wrap: wrap; }
+.status .why { white-space: normal; overflow: visible; }
+.convo { margin-top: 0; }
+.group { box-shadow: 0 1px 0 var(--line); }
+.shopper { padding-right: 2.5rem; }
+.plan dl { max-width: 50rem; }
+.plan .tested { font-size: 1.0625rem; font-weight: 600; background: #E7F5FF; padding: 0.875rem 1rem; border-radius: 10px; }
+.loading { margin: 0; padding: 1.25rem 1.125rem; color: var(--muted); }
+@media (max-width: 1100px) {
+  .hero-in { display: block; }
+  .hero .counts { margin-top: 1.25rem; }
+  .hero .sub { flex-wrap: wrap; gap: 1rem 2rem; }
+}
+@media (max-width: 760px) {
+  .tapnote { display: block; margin: 0; padding: 0.875rem 1.125rem 0; font-size: 0.9375rem; color: var(--head); }
+  .row .go { display: inline; margin-left: 0.5rem; }
+  .hero .what { font-size: 0.9375rem; }
+  .hero .result { font-size: 0.9375rem; }
+}
+.sendbar { justify-content: flex-start; gap: 0.3em; flex-wrap: wrap; }
+.row .a { margin-left: auto; }
+.panel .sendbar { margin-top: 1.25rem; background: none; border-radius: 0; }
+.journey li:last-child { padding-right: 0; }
+.group { padding-bottom: 0.75rem; }
+.plan .tested { max-width: 50rem; }
+.hero-in { padding-bottom: 3.25rem; }
+@media (min-width: 1101px) and (max-width: 1260px) { .journey li { padding-right: 0.75rem; } .journey li:last-child { padding-right: 0.75rem; } }
+.panel { padding-top: 1rem; }
+.convo { padding-top: 0.5rem; }
+.mail { padding: 0.875rem; }
+@media (min-width: 1101px) and (max-width: 1140px) { .journey li { font-size: 0.875rem; } }
+.panel .sendbar { margin-top: 0.75rem; padding-top: 0.625rem; padding-bottom: 0.625rem; }
+@media (min-width: 761px) { .rows { padding-bottom: 6rem; } }
