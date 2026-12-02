@@ -1,7 +1,7 @@
 /* Left Off: the page. It shows the saved run in site/data/run.json; it decides nothing and stores nothing. */
 (function () {
   "use strict";
-  var D = null, current = null, listScroll = 0;
+  var D = null, current = null, listScroll = 0, allShown = false;
   var $ = function (id) { return document.getElementById(id); };
   var REPO = "https://github.com/Duckky153/left-off";
   var PHONE = window.matchMedia("(max-width: 760px)");
@@ -16,13 +16,12 @@
   function intro() {
     var c = D.counts;
     var h = $("headline");
-    h.textContent = c.shoppers + " shoppers";
+    h.textContent = c.shoppers + " shoppers ";
     h.appendChild(document.createElement("br"));
     h.appendChild(document.createTextNode("stopped partway."));
     var sub = $("sub");
     sub.textContent = "";
-    if (D.scores && D.scores.line) $("result").textContent = D.scores.line;
-    $("drafts").textContent = c.drafts + " drafts written: " + c.ready + " ready to approve, " + (c.drafts - c.ready) + " held for a person.";
+
     [[c.ready, "drafts ready to approve", "ready"], [c.person, "left for a person", "person"],
      [c.do_not_contact, "can't be contacted", "do_not_contact"]].forEach(function (x) {
       var n = el("span", "num");
@@ -39,10 +38,16 @@
   function renderList() {
     var box = $("list");
     box.textContent = "";
+    var lh = el("div", "listhead");
+    lh.appendChild(el("h2", "", "The " + D.counts.shoppers + " shoppers"));
+    var c = D.counts;
+    lh.appendChild(el("p", "drafts", c.drafts + " drafts written: " + c.ready + " ready to approve, " + (c.drafts - c.ready) + " held for a person."));
+    if (D.scores && D.scores.line) lh.appendChild(el("p", "result", D.scores.line));
+    box.appendChild(lh);
     var rows = el("div", "rows");
-    [["ready", "Draft ready"], ["person", "Needs a person"], ["do_not_contact", "Do not contact"]].forEach(function (g) {
+    [["ready", "Draft ready"], ["person", "Needs a person"], ["do_not_contact", "Do not contact"]].forEach(function (g, gi) {
       var these = D.rows.filter(function (r) { return r.outcome === g[0]; });
-      if (!these.length) return;
+      if (!these.length || (gi > 0 && !allShown)) return;
       var sec = el("div", "sec");
       var h = el("div", "group", g[1] + " ");
       h.appendChild(el("span", "count", "· " + these.length));
@@ -59,22 +64,28 @@
         b.appendChild(nm);
         b.appendChild(el("span", "a", r.outcome === "ready" ? r.ago : r.list_reason));
         b.appendChild(el("span", "go", "\u203a"));
-        b.addEventListener("click", function () { listScroll = window.scrollY; location.hash = "s-" + r.id; });
+        b.addEventListener("click", function () {
+          listScroll = window.scrollY; location.hash = "s-" + r.id;
+          if (!PHONE.matches) document.querySelector(".detail").scrollIntoView({ block: "start", behavior: "smooth" });
+        });
         sec.appendChild(b);
       });
     });
     box.insertBefore(el("p", "tapnote", "Tap a name to see the message."), null);
     box.appendChild(rows);
+    var more = el("button", "showall", allShown ? "Show only the drafts ready" : "Show all " + D.counts.shoppers + " shoppers");
+    more.type = "button";
+    more.addEventListener("click", function () { allShown = !allShown; renderList(); if (current) select(current); });
+    box.appendChild(more);
   }
 
   function journey(r) {
     var ol = el("ol", "journey");
     r.journey.steps.forEach(function (s, i) {
-      ol.appendChild(el("li", i < r.journey.at ? "done" : i === r.journey.at ? "here" : "", s));
+      ol.appendChild(el("li", i < r.journey.at ? "done" : i === r.journey.at ? "here" : "", i === r.journey.at && r.journey.date ? s + " · " + r.journey.date : s));
     });
     var wrap = el("div", "track");
     wrap.appendChild(ol);
-    if (r.journey.date) wrap.appendChild(el("p", "when", "Last step: " + r.journey.steps[r.journey.at] + ", " + r.journey.date));
     return wrap;
   }
 
@@ -299,7 +310,8 @@
     D = data;
     $("banner").hidden = !D.stand_in;
     var lab = $("sample-label");
-    lab.textContent = "As of " + D.sample_date;
+    lab.textContent = "Sample data";
+    lab.appendChild(el("span", "asof", " · as of " + D.sample_date));
     intro();
     var ld = document.querySelector(".loading"); if (ld) ld.remove();
     renderList();
