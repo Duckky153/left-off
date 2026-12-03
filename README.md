@@ -2,8 +2,6 @@
 
 Left Off is a small tool for car shoppers who stopped partway: they saved a car or a search, pre-qualified, started a purchase, or got a trade-in or sell offer, and then went quiet. For each one it picks a channel and a time and drafts one short message from that shopper's own record. A waiting question gets a reply drafted for the next sending slot; a shopper quiet for 3 to 30 days gets one nudge. Anything about money, anything the record doesn't say, and any complaint goes to a person. A person approves every draft; the tool sends nothing. Every shopper, car and message here is sample data.
 
-Carvana's Product Management Apex posting asks for "Working familiarity with LLM product mechanics (e.g., prompting, grounding, and safety concepts)". This is one moment of a car shopper's journey, built around those three.
-
 **The page:** https://duckky153.github.io/left-off/
 
 ![Left Off](screenshots/page.png)
