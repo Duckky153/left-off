@@ -9,6 +9,8 @@
 <meta property="og:description" content="40 car shoppers stopped partway: one short text or email each, drafted from their own record, with money questions handed to a person. Sample data.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://duckky153.github.io/left-off/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://duckky153.github.io/left-off/">
 <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,40 +20,33 @@
 <body>
 <header class="bar">
   <div class="bar-in">
-    <span class="brand">Left Off</span>
+    <a class="brand" href="#shoppers">Left Off</a>
     <nav class="nav" aria-label="Views">
       <a href="#shoppers" id="tab-shoppers" aria-current="page">Shoppers</a>
       <a href="#plan" id="tab-plan">Test plan</a>
     </nav>
-    <span class="right"><span class="muted" id="sample-label">Nov 23, 2026</span><a href="https://github.com/Duckky153/left-off">Code</a></span>
+    <a class="code" href="https://github.com/Duckky153/left-off">Code</a>
   </div>
 </header>
-<div class="hero intro" id="intro">
-  <div class="hero-in">
-    <div class="banner" id="banner" hidden>The drafts below are fixed sentences standing in for the AI until its run.</div>
-    <div class="lead">
-      <p class="sample-m">Sample data</p>
-      <h1 id="headline">40 shoppers stopped partway.</h1>
-      <p class="what">Left Off drafts a reply from each shopper's own record, and in testing it never marked ready anyone who needed a person.</p>
-    </div>
-    <div class="counts"><p class="sub" id="sub"></p></div>
-  </div>
-</div>
-<div class="hero" id="plan-hero" hidden>
-  <div class="hero-in">
-    <h1>Does one nudge bring quiet shoppers back?</h1>
-    <p class="sub">Written before the test runs.</p>
-  </div>
-</div>
-<main>
+<main class="wrap">
+  <div class="banner" id="banner" hidden>The drafts below are fixed sentences standing in for the AI until its run.</div>
   <p class="nodata" id="nodata" hidden>The data didn't load. Open this page from a server (./run.sh) rather than from the file.</p>
+  <nav class="crumbs" id="crumbs" aria-label="Where you are"></nav>
   <section id="view-shoppers" class="work">
-    <aside class="list" id="list" aria-label="Shoppers"><p class="loading">Loading shoppers…</p></aside>
-    <div class="detail">
-      <article class="shopper" id="shopper" aria-live="polite"></article>
-      <aside class="panel" id="panel"></aside>
-      <div class="recordbox" id="record"></div>
+    <div class="main">
+      <div class="promo" id="intro">
+        <h1 id="headline">40 shoppers stopped partway</h1>
+        <p class="what">Left Off drafts a reply from each shopper's own record, and in testing it never marked ready anyone who needed a person.</p>
+        <a class="more-link" href="#plan">See the test plan</a>
+      </div>
+      <div class="convo" id="convo" aria-live="polite"></div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Groups"></div>
+      <div class="list" id="list" aria-label="Shoppers"><p class="loading">Loading shoppers…</p></div>
+      <div class="listfoot" id="listfoot"></div>
     </div>
+    <aside class="side">
+      <article class="card" id="shopper" aria-live="polite"></article>
+    </aside>
   </section>
   <section id="view-plan" class="plan" hidden></section>
 </main>
